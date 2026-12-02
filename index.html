@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>12/3 건강검진 준비 · 한솔병원</title>
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="tokens.css">
 <link rel="icon" href="favicon.svg">
 <style>
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg-page); color:var(--fg-primary); font:var(--t6); word-break:keep-all; }
   main { max-width:680px; margin:0 auto; padding:var(--sp-6) var(--sp-4) var(--sp-16); }
+  .head { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-3); }
+  .theme-btn { flex:none; min-height:44px; padding:0 var(--sp-3); font:var(--t8); border-radius:var(--r-pill); border:1px solid var(--stroke-strong); background:var(--bg-surface); color:var(--fg-secondary); cursor:pointer; }
+  .theme-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
   h1 { font:var(--t2); letter-spacing:var(--t2-ls); margin:0 0 var(--sp-1); }
   h2 { font:var(--t3); letter-spacing:var(--t3-ls); margin:var(--sp-8) 0 var(--sp-3); }
   .lead { color:var(--fg-secondary); font:var(--t7); margin:0 0 var(--sp-4); }
@@ -51,7 +55,7 @@
 </head>
 <body>
 <main>
-  <h1>12/3 건강검진 준비</h1>
+  <div class="head"><h1>12/3 건강검진 준비</h1><button class="theme-btn" id="theme" type="button"></button></div>
   <p class="lead">한솔병원 안내문 기준이에요. 각자 폰에서 자기 이름 버튼을 누르면 두 사람 화면에 함께 보여요.</p>
 
   <div class="card info">
@@ -179,6 +183,14 @@ es.onerror = () => { $('#sync').textContent = '연결이 끊겨 다시 연결 �
 es.onmessage = e => {
   try { const d = JSON.parse(e.data); if (d.event === 'message' && apply(JSON.parse(d.message))) render(); } catch {}
 };
+
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+const themeLabel = () => { $('#theme').textContent = isDark() ? '☀️ 라이트로' : '🌙 다크로'; };
+$('#theme').onclick = () => {
+  const t = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); themeLabel();
+};
+themeLabel();
 
 render();
 setInterval(render, 60e3);
