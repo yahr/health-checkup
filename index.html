@@ -82,6 +82,15 @@
   .wplus { flex:1; min-width:0; border:1px solid var(--bg-brand); background:var(--bg-brand); color:var(--fg-on-brand); }
   .wplus:disabled { background:var(--ok-soft); border-color:var(--ok-line); color:var(--ok-ink); cursor:default; }
   .wbtns button:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
+  .nearby { margin-top:var(--sp-3); }
+  .nearby summary { min-height:44px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); background:var(--bg-brand-soft); color:var(--fg-brand); border:1px solid var(--stroke-brand); font:var(--t7); font-weight:700; cursor:pointer; list-style:none; }
+  .nearby summary::-webkit-details-marker { display:none; }
+  .nearby[open] summary { margin-bottom:var(--sp-2); }
+  .nearby li { padding:var(--sp-3) 0; border-bottom:1px solid var(--stroke-default); }
+  .pname a { font:var(--t7); font-weight:700; color:var(--fg-primary); text-decoration:none; }
+  .pmeta { font:var(--t8); color:var(--fg-secondary); margin-top:2px; }
+  .ptel { display:inline-flex; align-items:center; min-height:36px; font:var(--t8); color:var(--fg-link); text-decoration:none; }
+  .pmore { display:block; text-align:center; padding:var(--sp-3) 0 0; font:var(--t8); color:var(--fg-link); }
   .links { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-3); }
   .link-btn { flex:1 1 auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 var(--sp-3); font:var(--t7); font-weight:600; border-radius:var(--r-md); background:var(--bg-brand-soft); color:var(--fg-brand); border:1px solid var(--stroke-brand); text-decoration:none; }
   .link-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
@@ -140,7 +149,9 @@ const TASKS = [
     note:'9시까지 마셔요. 쉬는 동안 걷거나 배를 문지르면 효과가 좋아요.' },
   { id:'pack',      at:'2026-12-02T21:00', title:'준비물 챙기기',
     note:'검사 예약증(반드시 지참), 신분증, 분변통(만 50세 이상 · 당일 제출), 복용 중인 약 이름 메모.' },
-  { id:'alarm',     at:'2026-12-02T21:30', title:'새벽 5시 알람 맞추고 일찍 자기' },
+  { id:'alarm',     at:'2026-12-02T21:30', title:'새벽 5시 알람 맞추고 일찍 자기',
+    note:'시계 알람은 Siri · 빅스비에게 "새벽 5시 알람 맞춰줘"라고 말하면 바로 돼요. 아래 버튼은 남은 일정마다 알림이 오는 캘린더 일정을 추가해요.',
+    links:[['📅 캘린더에 알림 일정 추가','alarms.ics']] },
   { id:'bp',        at:'2026-12-03T05:00', title:'혈압약 (먹는 사람만)', warn:true,
     note:'소량의 물과 함께 먹어요(대장내시경 안내문은 새벽 5시, 예약증 · 검진 안내문은 6시경). 혈압이 높으면 내시경을 못 해요. 혈압약 말고 다른 약(당뇨약 · 인슐린 · 고지혈증 약 등)은 오늘 모두 먹지 않아요.' },
   { id:'prep2',     at:'2026-12-03T05:30', title:'오라팡 2차 — 14정', warn:true,
@@ -162,7 +173,15 @@ const TASKS = [
   { id:'endo',      at:'2026-12-03T10:00', title:'수면 대장내시경 — 신관 지하 1층 내시경센터', warn:true,
     note:'수면내시경은 보호자 동행이 필요해요(두 사람 모두 수면이면 병원에 미리 확인).' },
   { id:'after',     at:'2026-12-03T12:00', title:'검진 후 — 첫 식사는 죽, 오늘 운전 금지',
-    note:'일반 안내: 조직검사를 했으면 오늘은 술 · 맵고 짠 음식을 피해요. 수면 마취 후엔 오늘 하루 운전하지 않아요.' },
+    note:'일반 안내: 조직검사를 했으면 오늘은 술 · 맵고 짠 음식을 피해요. 수면 마취 후엔 오늘 하루 운전하지 않아요.',
+    porridge:[ // 카카오 장소 검색, 한솔병원 신관 기준 거리 (2026-12-02 확인)
+      ['본죽&비빔밥cafe 송파석촌점', 88, '송파대로 453', '02-425-6282', '7899508'],
+      ['본죽&비빔밥cafe 송파헬리오시티점', 694, '가락로12길 4', '02-424-6289', '1981185625'],
+      ['본죽&비빔밥cafe 방이시장점', 978, '백제고분로48길 12', '02-416-6288', '911710463'],
+      ['본죽&비빔밥cafe 잠실역지하상가점', 988, '잠실역 지하상가', '02-417-5551', '1479791686'],
+      ['죽이야기 잠실롯데골드캐슬점', 1043, '올림픽로 269', '02-2146-2282', '12559230'],
+      ['본죽&비빔밥cafe 잠실레이크팰리스점', 1192, '석촌호수로 138', '02-418-6233', '17696461'],
+    ] },
 ].map(t => ({ ...t, at: new Date(t.at + ':00+09:00') }));
 
 const $ = s => document.querySelector(s);
@@ -207,11 +226,16 @@ function render() {
         <div class="wbtns"><button class="wminus" data-w="${p}" data-id="${t.id}" data-d="-${SIP}" aria-label="${n} 120ml 빼기">−</button>
         <button class="wplus" data-w="${p}" data-id="${t.id}" data-d="${SIP}"${ml >= GOAL ? ' disabled' : ''}>${ml >= GOAL ? '다 마셨어요' : `+${SIP}ml`}</button></div></div>`;
     }).join('')}</div>` : '';
+    const porridge = t.porridge ? `<details class="nearby"><summary>🥣 주변 죽집 보기</summary><ul>${t.porridge.map(([n, m, a, tel, id]) =>
+      `<li><div class="pname"><a href="https://place.map.kakao.com/${id}" target="_blank" rel="noopener">${n}</a></div>
+       <div class="pmeta">${m < 1000 ? m + 'm' : (m / 1000).toFixed(1) + 'km'} · 걸어서 ${Math.max(1, Math.round(m / 67))}분 · ${a}</div>
+       <a class="ptel" href="tel:${tel}">📞 ${tel}</a></li>`).join('')}</ul>
+      <a class="pmore" href="https://map.kakao.com/link/search/${encodeURIComponent('석촌동 죽')}" target="_blank" rel="noopener">카카오맵에서 더 찾기</a></details>` : '';
     const poop = t.poop ? `<div class="poop">${[['#4a3b33','준비 전'],['#7a5235','준비 전'],['#b5702e','준비 전'],['#e0a040','직전'],['#e8d84a','완료']].map(([c, l]) => `<span style="background:${c}${l === '완료' ? ';color:#333;font-weight:700' : ''}">${l}</span>`).join('')}</div>` : '';
     html += `<li class="card item${both ? ' done' : ''}${t === next ? ' next' : ''}"><div class="row">
       <span class="time">${pad(t.at.getHours())}:${pad(t.at.getMinutes())}</span>
       <div class="body"><span class="title">${t.title}</span>${t === next ? `<span class="now-tag">${t.at <= now ? '지금' : '다음'}</span>` : ''}${t.warn ? '<span class="tag">중요</span>' : ''}
-      ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}${water}
+      ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}${water}${porridge}
       ${linksHTML}
       <div class="checks">${Object.entries(PEOPLE).map(([p, n]) =>
         `<button class="${p}${on(p, t.id) ? ' on' : ''}" data-p="${p}" data-id="${t.id}">${on(p, t.id) ? '✓ ' : ''}${n}</button>`).join('')}</div>
