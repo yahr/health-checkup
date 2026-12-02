@@ -64,6 +64,8 @@
   li.guide .link-btn.kakaot { background:#ffcd00; border-color:#ffcd00; }
   li.guide .link-btn.tmap { background:linear-gradient(135deg,#3d5afe 0%,#7b3ff2 55%,#ff3d8b 100%); color:#fff; border-color:transparent; }
   li.guide .link-btn.naver { background:#03c75a; color:#fff; border-color:#03c75a; }
+  .copy-btn { width:100%; min-height:44px; margin-top:var(--sp-2); font:var(--t7); font-weight:600; border-radius:var(--r-md); border:1px solid var(--stroke-strong); background:var(--bg-surface); color:var(--fg-primary); cursor:pointer; }
+  .copy-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
   .links { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-3); }
   .link-btn { flex:1 1 auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 var(--sp-3); font:var(--t7); font-weight:600; border-radius:var(--r-md); background:var(--bg-brand-soft); color:var(--fg-brand); border:1px solid var(--stroke-brand); text-decoration:none; }
   .link-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
@@ -173,7 +175,8 @@ function render() {
     }
     const linksHTML = t.links ? `<div class="links">${t.links.map(([l, h, b = '']) => `<a class="link-btn ${b}" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>` : '';
     if (t.info) {
-      html += `<li class="guide"><div class="guide-head">길 안내 · ${t.title}</div><div class="note">${t.note}</div>${linksHTML}</li>`;
+      html += `<li class="guide"><div class="guide-head">길 안내 · ${t.title}</div><div class="note">${t.note}</div>${linksHTML}
+        <button class="copy-btn" type="button" data-copy="한솔병원 신관 서울 송파구 백제고분로39길 14-20">📋 택시 목적지 주소 복사</button></li>`;
       continue;
     }
     const both = on('a', t.id) && on('b', t.id);
@@ -200,7 +203,14 @@ function render() {
     : '접수 시간이 지났어요. 검진 잘 받고 오세요';
 }
 
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {
+  const c = e.target.closest('button[data-copy]');
+  if (c) {
+    try { await navigator.clipboard.writeText(c.dataset.copy); }
+    catch { const ta = Object.assign(document.createElement('textarea'), { value: c.dataset.copy }); document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    const old = c.textContent; c.textContent = '✓ 복사했어요 — 카카오 T 목적지에 붙여 넣어요'; setTimeout(() => { c.textContent = old; }, 2500);
+    return;
+  }
   const b = e.target.closest('button[data-p]');
   if (!b) return;
   const m = { k: `${b.dataset.p}:${b.dataset.id}`, v: !on(b.dataset.p, b.dataset.id), ts: Date.now() };
