@@ -176,7 +176,7 @@ function render() {
     const linksHTML = t.links ? `<div class="links">${t.links.map(([l, h, b = '']) => `<a class="link-btn ${b}" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>` : '';
     if (t.info) {
       html += `<li class="guide"><div class="guide-head">길 안내 · ${t.title}</div><div class="note">${t.note}</div>${linksHTML}
-        <button class="copy-btn" type="button" data-copy="한솔병원 신관 서울 송파구 백제고분로39길 14-20">📋 택시 목적지 주소 복사</button></li>`;
+        <button class="copy-btn" type="button" data-copy="서울 송파구 백제고분로39길 14-20">📋 택시 목적지 주소 복사</button></li>`;
       continue;
     }
     const both = on('a', t.id) && on('b', t.id);
