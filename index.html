@@ -66,6 +66,22 @@
   li.guide .link-btn.naver { background:#03c75a; color:#fff; border-color:#03c75a; }
   .copy-btn { width:100%; min-height:44px; margin-top:var(--sp-2); font:var(--t7); font-weight:600; border-radius:var(--r-md); border:1px solid var(--stroke-strong); background:var(--bg-surface); color:var(--fg-primary); cursor:pointer; }
   .copy-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
+  .waters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-3); margin-top:var(--sp-3); }
+  .water { display:flex; flex-direction:column; align-items:center; gap:var(--sp-2); min-width:0; }
+  .bottle { position:relative; width:72px; height:128px; border:2px solid var(--stroke-brand); border-top-width:6px; border-radius:var(--r-md) var(--r-md) var(--r-lg) var(--r-lg); overflow:hidden; background:var(--bg-subtle); }
+  .fill { position:absolute; left:0; right:0; bottom:0; height:0; background:linear-gradient(180deg, color-mix(in srgb, var(--bg-brand) 70%, white), var(--bg-brand)); transition:height 700ms cubic-bezier(.34,1.4,.5,1); }
+  .fill::before { content:''; position:absolute; left:-50%; top:-6px; width:200%; height:12px; border-radius:45%; background:color-mix(in srgb, var(--bg-brand) 55%, white); animation:wave 2.4s linear infinite; }
+  @keyframes wave { from { transform:translateX(-25%); } to { transform:translateX(25%); } }
+  @media (prefers-reduced-motion: reduce) { .fill { transition:none; } .fill::before { animation:none; } }
+  .ml { position:absolute; inset:auto 0 var(--sp-2) 0; text-align:center; font:var(--t8); font-weight:700; color:var(--fg-primary); text-shadow:0 0 4px var(--bg-surface); font-variant-numeric:tabular-nums; }
+  .ml small { font-weight:500; }
+  .wname { font:var(--t8); color:var(--fg-secondary); }
+  .wbtns { display:flex; gap:var(--sp-1); width:100%; }
+  .wbtns button { min-height:44px; border-radius:var(--r-md); font:var(--t7); font-weight:700; cursor:pointer; }
+  .wminus { flex:none; width:44px; border:1px solid var(--stroke-strong); background:var(--bg-surface); color:var(--fg-secondary); }
+  .wplus { flex:1; min-width:0; border:1px solid var(--bg-brand); background:var(--bg-brand); color:var(--fg-on-brand); }
+  .wplus:disabled { background:var(--ok-soft); border-color:var(--ok-line); color:var(--ok-ink); cursor:default; }
+  .wbtns button:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
   .links { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-3); }
   .link-btn { flex:1 1 auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 var(--sp-3); font:var(--t7); font-weight:600; border-radius:var(--r-md); background:var(--bg-brand-soft); color:var(--fg-brand); border:1px solid var(--stroke-brand); text-decoration:none; }
   .link-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
@@ -120,7 +136,7 @@ const TASKS = [
     links:[['모바일 문진표 열기','https://www.eo-m.com/2019/HSP/HSP_Controller2.asp?part=nfc&mehId=SU1757&mtype=1']] },
   { id:'prep1',     at:'2026-12-02T19:30', title:'오라팡 1차 — 14정', warn:true,
     note:'물을 한 컵 이상 먼저 마신 뒤, 오라팡 14정을 30분 안에 물과 함께 천천히 나눠 먹어요.' },
-  { id:'water1',    at:'2026-12-02T20:00', title:'물 1.5L — 1시간 동안 천천히',
+  { id:'water1',    at:'2026-12-02T20:00', water:true, title:'물 1.5L — 1시간 동안 천천히',
     note:'9시까지 마셔요. 쉬는 동안 걷거나 배를 문지르면 효과가 좋아요.' },
   { id:'pack',      at:'2026-12-02T21:00', title:'준비물 챙기기',
     note:'검사 예약증(반드시 지참), 신분증, 분변통(만 50세 이상 · 당일 제출), 복용 중인 약 이름 메모.' },
@@ -129,7 +145,7 @@ const TASKS = [
     note:'소량의 물과 함께 먹어요(대장내시경 안내문은 새벽 5시, 예약증 · 검진 안내문은 6시경). 혈압이 높으면 내시경을 못 해요. 혈압약 말고 다른 약(당뇨약 · 인슐린 · 고지혈증 약 등)은 오늘 모두 먹지 않아요.' },
   { id:'prep2',     at:'2026-12-03T05:30', title:'오라팡 2차 — 14정', warn:true,
     note:'물을 한 컵 이상 먼저 마신 뒤, 오라팡 14정을 30분 안에 물과 함께 천천히 나눠 먹어요.' },
-  { id:'water2',    at:'2026-12-03T06:00', title:'물 1.5L — 1시간 동안 천천히',
+  { id:'water2',    at:'2026-12-03T06:00', water:true, title:'물 1.5L — 1시간 동안 천천히',
     note:'7시까지 모두 끝내요. 이후로는 물도 마시지 않아요(검사 2시간 전까지 완료).' },
   { id:'check',     at:'2026-12-03T07:00', title:'변 색깔 확인', poop:true,
     note:'맑은 노란색(소변색)이면 준비된 상태예요. 장이 덜 비워졌으면 접수 때 알려요.' },
@@ -160,6 +176,9 @@ function apply(m) {
   if (!cur || m.ts > cur.ts) { S[m.k] = { v: m.v, ts: m.ts }; localStorage.setItem('checkup-s', JSON.stringify(S)); return true; }
 }
 
+const GOAL = 1500, SIP = 120;
+const mlOf = (p, id) => Number(S[`${p}:${id}:ml`]?.v) || 0;
+const shown = {}; // 화면에 마지막으로 그린 물 높이 — 다시 그릴 때 여기서부터 차오르게
 function render() {
   const now = new Date();
   const CHECKS = TASKS.filter(t => !t.info);
@@ -180,17 +199,26 @@ function render() {
       continue;
     }
     const both = on('a', t.id) && on('b', t.id);
+    const water = t.water ? `<div class="waters">${Object.entries(PEOPLE).map(([p, n]) => {
+      const ml = mlOf(p, t.id), k = `${p}:${t.id}:ml`, to = ml / GOAL * 100;
+      return `<div class="water"><div class="bottle"><div class="fill" data-k="${k}" data-to="${to}" style="height:${shown[k] ?? to}%"></div>
+        <span class="ml">${ml}<small> / ${GOAL}ml</small></span></div>
+        <div class="wname">${n} · ${Math.ceil(ml / SIP)}잔</div>
+        <div class="wbtns"><button class="wminus" data-w="${p}" data-id="${t.id}" data-d="-${SIP}" aria-label="${n} 120ml 빼기">−</button>
+        <button class="wplus" data-w="${p}" data-id="${t.id}" data-d="${SIP}"${ml >= GOAL ? ' disabled' : ''}>${ml >= GOAL ? '다 마셨어요' : `+${SIP}ml`}</button></div></div>`;
+    }).join('')}</div>` : '';
     const poop = t.poop ? `<div class="poop">${[['#4a3b33','준비 전'],['#7a5235','준비 전'],['#b5702e','준비 전'],['#e0a040','직전'],['#e8d84a','완료']].map(([c, l]) => `<span style="background:${c}${l === '완료' ? ';color:#333;font-weight:700' : ''}">${l}</span>`).join('')}</div>` : '';
     html += `<li class="card item${both ? ' done' : ''}${t === next ? ' next' : ''}"><div class="row">
       <span class="time">${pad(t.at.getHours())}:${pad(t.at.getMinutes())}</span>
       <div class="body"><span class="title">${t.title}</span>${t === next ? `<span class="now-tag">${t.at <= now ? '지금' : '다음'}</span>` : ''}${t.warn ? '<span class="tag">중요</span>' : ''}
-      ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}
+      ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}${water}
       ${linksHTML}
       <div class="checks">${Object.entries(PEOPLE).map(([p, n]) =>
         `<button class="${p}${on(p, t.id) ? ' on' : ''}" data-p="${p}" data-id="${t.id}">${on(p, t.id) ? '✓ ' : ''}${n}</button>`).join('')}</div>
       </div></div></li>`;
   }
   $('#timeline').innerHTML = html + '</ul></div>';
+  document.querySelectorAll('.fill[data-to]').forEach(f => { f.offsetHeight; f.style.height = f.dataset.to + '%'; shown[f.dataset.k] = +f.dataset.to; });
 
   for (const p of Object.keys(PEOPLE)) {
     const done = CHECKS.filter(t => on(p, t.id)).length;
@@ -211,13 +239,23 @@ document.addEventListener('click', async e => {
     const old = c.textContent; c.textContent = '✓ 복사했어요 — 카카오 T 목적지에 붙여 넣어요'; setTimeout(() => { c.textContent = old; }, 2500);
     return;
   }
+  const w = e.target.closest('button[data-w]');
+  if (w) {
+    const { w: p, id } = w.dataset, ml = Math.min(GOAL, Math.max(0, mlOf(p, id) + Number(w.dataset.d)));
+    send({ k: `${p}:${id}:ml`, v: ml, ts: Date.now() });
+    if (ml >= GOAL && !on(p, id)) send({ k: `${p}:${id}`, v: true, ts: Date.now() + 1 });
+    render(); return;
+  }
   const b = e.target.closest('button[data-p]');
   if (!b) return;
-  const m = { k: `${b.dataset.p}:${b.dataset.id}`, v: !on(b.dataset.p, b.dataset.id), ts: Date.now() };
-  apply(m); render();
+  send({ k: `${b.dataset.p}:${b.dataset.id}`, v: !on(b.dataset.p, b.dataset.id), ts: Date.now() });
+  render();
+});
+function send(m) {
+  apply(m);
   fetch(TOPIC, { method: 'POST', body: JSON.stringify(m) })
     .catch(() => { $('#sync').textContent = '⚠️ 전송 실패 — 인터넷 연결을 확인하고 다시 눌러 주세요.'; });
-});
+}
 
 // ponytail: ntfy.sh 는 메시지를 12시간 보관 — 새 기기에서 처음 열면 12시간보다 오래된 체크는 안 보일 수 있음(각 기기에 본 기록은 남음)
 const es = new EventSource(TOPIC + '/sse?since=all');
