@@ -58,6 +58,11 @@
   li.guide { padding:var(--sp-4); margin:var(--sp-3) 0 var(--sp-3); border-radius:var(--r-lg); background:var(--bg-brand-soft); border:1px dashed var(--stroke-brand); }
   .guide-head { font:var(--t5); font-weight:700; color:var(--fg-brand); }
   li.guide .link-btn { background:var(--bg-surface); }
+  /* 앱 BI 색 — 브랜드 고정색이라 테마와 상관없이 같은 색 */
+  li.guide .link-btn.kakao, li.guide .link-btn.kakaot { background:#fee500; color:#191919; border-color:#fee500; }
+  li.guide .link-btn.kakaot { background:#ffcd00; border-color:#ffcd00; }
+  li.guide .link-btn.tmap { background:linear-gradient(135deg,#3d5afe 0%,#7b3ff2 55%,#ff3d8b 100%); color:#fff; border-color:transparent; }
+  li.guide .link-btn.naver { background:#03c75a; color:#fff; border-color:#03c75a; }
   .links { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-3); }
   .link-btn { flex:1 1 auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 var(--sp-3); font:var(--t7); font-weight:600; border-radius:var(--r-md); background:var(--bg-brand-soft); color:var(--fg-brand); border:1px solid var(--stroke-brand); text-decoration:none; }
   .link-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
@@ -129,10 +134,10 @@ const TASKS = [
     note:'원피스 · 액세서리는 착용하지 않아요. 예약증 · 신분증 · 분변통 · 약 이름 메모. 수면내시경 후엔 운전 금지라 차는 두고 가요.' },
   { id:'route',     at:'2026-12-03T07:45', info:true, title:'한솔병원 신관 가는 길',
     note:'서울 송파구 백제고분로39길 14-20. 수면내시경 후엔 운전하지 않으니 택시 · 대중교통으로 가요.',
-    links:[['카카오맵','https://map.kakao.com/link/to/'+encodeURIComponent('한솔병원 신관')+',37.5059334,127.1057245'],
-           ['T맵','tmap://route?goalname='+encodeURIComponent('한솔병원 신관')+'&goalx=127.1057245&goaly=37.5059334'],
-           ['카카오 T 택시','kakaot://taxi?dest_lat=37.5059334&dest_lng=127.1057245&dest_name='+encodeURIComponent('한솔병원 신관')],
-           ['네이버 지도','nmap://navigation?dlat=37.5059334&dlng=127.1057245&dname='+encodeURIComponent('한솔병원 신관')+'&appname=io.github.yahr.health-checkup']] },
+    links:[['카카오맵','https://map.kakao.com/link/to/'+encodeURIComponent('한솔병원 신관')+',37.5059334,127.1057245','kakao'],
+           ['T맵','tmap://route?goalname='+encodeURIComponent('한솔병원 신관')+'&goalx=127.1057245&goaly=37.5059334','tmap'],
+           ['카카오 T 택시','kakaot://taxi?dest_lat=37.5059334&dest_lng=127.1057245&dest_name='+encodeURIComponent('한솔병원 신관'),'kakaot'],
+           ['네이버 지도','nmap://navigation?dlat=37.5059334&dlng=127.1057245&dname='+encodeURIComponent('한솔병원 신관')+'&appname=io.github.yahr.health-checkup','naver']] },
   { id:'arrive',    at:'2026-12-03T08:30', title:'접수 — 신관 지하 2층 건강증진센터', warn:true,
     note:'예약증 · 분변통 제출. 공단검진 · 심장초음파 · 동맥경화검사를 먼저 받아요. 항혈전제를 끊지 못했으면 약 이름을 꼭 알려요.' },
   { id:'endo',      at:'2026-12-03T10:00', title:'수면 대장내시경 — 신관 지하 1층 내시경센터', warn:true,
@@ -165,7 +170,7 @@ function render() {
       html += `${last ? '</ul></div>' : ''}<div class="day"><h3>${label}<small>${t.at.getMonth() + 1}월 ${t.at.getDate()}일 (${'일월화수목금토'[t.at.getDay()]})</small></h3><ul>`;
       last = day;
     }
-    const linksHTML = t.links ? `<div class="links">${t.links.map(([l, h]) => `<a class="link-btn" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>` : '';
+    const linksHTML = t.links ? `<div class="links">${t.links.map(([l, h, b = '']) => `<a class="link-btn ${b}" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>` : '';
     if (t.info) {
       html += `<li class="guide"><div class="guide-head">길 안내 · ${t.title}</div><div class="note">${t.note}</div>${linksHTML}</li>`;
       continue;
