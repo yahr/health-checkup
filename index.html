@@ -35,7 +35,14 @@
   .day h3 small { font:var(--t8); color:var(--fg-muted); margin-left:var(--sp-2); }
   ul { list-style:none; margin:0; padding:0; }
   li.item { padding:var(--sp-3) var(--sp-4); margin-bottom:var(--sp-2); transition:opacity var(--dur-base); }
-  li.item.next { border-color:var(--stroke-brand); box-shadow:0 0 0 3px var(--bg-brand-soft); }
+  li.item.next { border-color:var(--stroke-brand); animation:pulse 1.6s var(--ease-inout) infinite; }
+  @keyframes pulse {
+    0%   { box-shadow:0 0 0 0 color-mix(in srgb, var(--bg-brand) 55%, transparent); }
+    70%  { box-shadow:0 0 0 10px color-mix(in srgb, var(--bg-brand) 0%, transparent); }
+    100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--bg-brand) 0%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) { li.item.next { animation:none; box-shadow:0 0 0 3px var(--bg-brand-soft); } }
+  .now-tag { display:inline-block; font:var(--t9); padding:2px var(--sp-2); border-radius:var(--r-pill); background:var(--bg-brand); color:var(--fg-on-brand); margin-left:var(--sp-1); vertical-align:2px; }
   li.item.done { opacity:.55; }
   li.item.done .title { text-decoration:line-through; }
   .row { display:flex; gap:var(--sp-3); }
@@ -157,7 +164,7 @@ function render() {
     const poop = t.poop ? `<div class="poop">${[['#4a3b33','준비 전'],['#7a5235','준비 전'],['#b5702e','준비 전'],['#e0a040','직전'],['#e8d84a','완료']].map(([c, l]) => `<span style="background:${c}${l === '완료' ? ';color:#333;font-weight:700' : ''}">${l}</span>`).join('')}</div>` : '';
     html += `<li class="card item${both ? ' done' : ''}${t === next ? ' next' : ''}"><div class="row">
       <span class="time">${pad(t.at.getHours())}:${pad(t.at.getMinutes())}</span>
-      <div class="body"><span class="title">${t.title}</span>${t.warn ? '<span class="tag">중요</span>' : ''}
+      <div class="body"><span class="title">${t.title}</span>${t === next ? `<span class="now-tag">${t.at <= now ? '지금' : '다음'}</span>` : ''}${t.warn ? '<span class="tag">중요</span>' : ''}
       ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}
       ${t.links ? `<div class="links">${t.links.map(([l, h]) => `<a class="link-btn" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>` : ''}
       <div class="checks">${Object.entries(PEOPLE).map(([p, n]) =>
@@ -203,6 +210,7 @@ $('#theme').onclick = () => {
 themeLabel();
 
 render();
+document.querySelector('li.item.next')?.scrollIntoView({ block:'center' });
 setInterval(render, 60e3);
 </script>
 </body>
