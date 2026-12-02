@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/3 건강검진 준비 · 한솔병원</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="icon" href="favicon.svg">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg-page); color:var(--fg-primary); font:var(--t6); word-break:keep-all; }
+  main { max-width:680px; margin:0 auto; padding:var(--sp-6) var(--sp-4) var(--sp-16); }
+  h1 { font:var(--t2); letter-spacing:var(--t2-ls); margin:0 0 var(--sp-1); }
+  h2 { font:var(--t3); letter-spacing:var(--t3-ls); margin:var(--sp-8) 0 var(--sp-3); }
+  .lead { color:var(--fg-secondary); font:var(--t7); margin:0 0 var(--sp-4); }
+  .card { background:var(--bg-surface); border:1px solid var(--stroke-default); border-radius:var(--r-lg); box-shadow:var(--sh-1); }
+  .info { padding:var(--sp-4); font:var(--t7); display:grid; gap:var(--sp-2); }
+  .info .k { font:var(--t9); color:var(--fg-brand); display:inline-block; min-width:44px; font-variant-numeric:tabular-nums; }
+  .info a { color:var(--fg-link); font-weight:600; }
+  .info u { text-decoration:none; font-weight:700; }
+  .people { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-2); margin-top:var(--sp-3); }
+  .person { padding:var(--sp-3); font:var(--t7); min-width:0; }
+  .person .n { font:var(--t4); }
+  .person span:last-of-type { color:var(--fg-secondary); }
+  .bar { height:8px; background:var(--bg-subtle); border-radius:var(--r-pill); overflow:hidden; margin-top:var(--sp-2); }
+  .bar i { display:block; height:100%; width:0; background:var(--bg-brand); border-radius:var(--r-pill); transition:width var(--dur-base) var(--ease-out); }
+  .now { font:var(--t5); background:var(--bg-brand-soft); color:var(--fg-brand); padding:var(--sp-3) var(--sp-4); border-radius:var(--r-md); margin-top:var(--sp-3); }
+  .sync { font:var(--t8); color:var(--fg-muted); margin-top:var(--sp-2); }
+  .day { margin-top:var(--sp-5); }
+  .day h3 { font:var(--t4); color:var(--fg-brand); margin:0 0 var(--sp-2); }
+  .day h3 small { font:var(--t8); color:var(--fg-muted); margin-left:var(--sp-2); }
+  ul { list-style:none; margin:0; padding:0; }
+  li.item { padding:var(--sp-3) var(--sp-4); margin-bottom:var(--sp-2); transition:opacity var(--dur-base); }
+  li.item.next { border-color:var(--stroke-brand); box-shadow:0 0 0 3px var(--bg-brand-soft); }
+  li.item.done { opacity:.55; }
+  li.item.done .title { text-decoration:line-through; }
+  .row { display:flex; gap:var(--sp-3); }
+  .time { font:var(--t4); font-variant-numeric:tabular-nums; min-width:48px; flex:none; }
+  .body { min-width:0; flex:1; }
+  .title { font:var(--t5); font-weight:600; }
+  .note { font:var(--t7); color:var(--fg-secondary); margin-top:2px; }
+  .tag { display:inline-block; font:var(--t9); padding:2px var(--sp-2); border-radius:var(--r-pill); background:var(--danger-soft); color:var(--danger-ink); border:1px solid var(--danger-line); margin-left:var(--sp-1); vertical-align:2px; }
+  .checks { display:flex; gap:var(--sp-2); margin-top:var(--sp-3); }
+  .checks button { flex:1; min-height:44px; font:var(--t7); font-weight:600; border-radius:var(--r-md); border:1px solid var(--stroke-strong); background:var(--bg-surface); color:var(--fg-secondary); cursor:pointer; transition:background var(--dur-fast), color var(--dur-fast); }
+  .checks button.on { background:var(--bg-brand); border-color:var(--bg-brand); color:var(--fg-on-brand); }
+  .checks button:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
+  .poop { display:flex; gap:var(--sp-1); margin-top:var(--sp-2); }
+  .poop span { flex:1; text-align:center; font:var(--t9); padding:var(--sp-1) 2px; border-radius:var(--r-sm); color:#fff; }
+  .foot { font:var(--t8); color:var(--fg-muted); margin-top:var(--sp-8); }
+</style>
+</head>
+<body>
+<main>
+  <h1>12/3 건강검진 준비</h1>
+  <p class="lead">한솔병원 안내문 기준이에요. 각자 폰에서 자기 이름 버튼을 누르면 두 사람 화면에 함께 보여요.</p>
+
+  <div class="card info">
+    <div><span class="k">08:30</span> 접수 · 공단검진 · 심장초음파 · 동맥경화검사 — 신관 <u>지하 2층</u> 건강증진센터</div>
+    <div><span class="k">10:00</span> 수면 대장내시경 — 신관 <u>지하 1층</u> 내시경센터</div>
+    <div><span class="k">지참</span> 검사 예약증(꼭 챙겨요) · 신분증 · 분변통</div>
+    <div><span class="k">문의</span> <a href="tel:02-2147-6000">02-2147-6000</a></div>
+  </div>
+
+  <div class="people">
+    <div class="card person a"><span class="n">손타민</span> <span id="cnt-a"></span><div class="bar"><i id="bar-a"></i></div></div>
+    <div class="card person b"><span class="n">채카스</span> <span id="cnt-b"></span><div class="bar"><i id="bar-b"></i></div></div>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="sync" id="sync">연결 중…</div>
+
+  <h2>시간별 할 일</h2>
+  <div id="timeline"></div>
+
+  <p class="foot">병원 안내문을 옮긴 페이지예요. 표시된 "일반 안내"만 안내문에 없는 일반 수칙이에요.
+    아스피린 · 와파린 등 항혈전제를 끊지 못했으면 조직검사 · 용종 제거가 제한될 수 있으니 접수 때 꼭 약 이름을 알려 주세요.</p>
+</main>
+
+<script>
+const PEOPLE = { a:'타민', b:'카스' };
+const TOPIC = 'https://ntfy.sh/checkup-1203-9c1d1b330c36';
+const EXAM = new Date('2026-12-03T08:30:00+09:00');
+
+// at: 시각(KST). warn: 중요 표시
+const TASKS = [
+  { id:'blood7', at:'2026-11-26T08:00', title:'항응고제 · 항혈소판제 중단 (검사 7일 전)', warn:true,
+    note:'아스피린 · 와파린 등. 중단 여부는 처방한 의사와 꼭 확인해요. 못 끊었으면 조직검사 · 용종 제거를 못 할 수 있어요.' },
+  { id:'diet3', at:'2026-11-30T08:00', title:'식사 조절 시작 (검사 3일 전)', warn:true,
+    note:'씨 있는 과일(수박 · 참외 · 포도 · 딸기 · 메론 · 키위 · 토마토), 흑미 · 현미 · 잡곡밥, 가지, 김 · 미역 · 해조류, 버섯류, 깨, 옥수수는 먹지 않아요. 술 · 기름진 음식도 피해요.' },
+  { id:'breakfast', at:'2026-12-02T08:00', title:'아침은 흰죽 또는 미음' },
+  { id:'lunch',     at:'2026-12-02T12:00', title:'점심은 흰죽 또는 미음' },
+  { id:'fast',      at:'2026-12-02T17:00', title:'오후 5시부터 금식', warn:true,
+    note:'음식 · 껌 · 사탕 모두 안 돼요. 물(생수)은 아래 장 정결 안내대로 마셔요.' },
+  { id:'form',      at:'2026-12-02T18:30', title:'모바일 문진표 작성',
+    note:'문자로 받은 링크나 안내문 QR로 건강검진 · 암검진 · 구강검진 문진표를 모두 작성해요.' },
+  { id:'prep1',     at:'2026-12-02T19:30', title:'오라팡 1차 — 14정', warn:true,
+    note:'물을 한 컵 이상 먼저 마신 뒤, 오라팡 14정을 30분 안에 물과 함께 천천히 나눠 먹어요.' },
+  { id:'water1',    at:'2026-12-02T20:00', title:'물 1.5L — 1시간 동안 천천히',
+    note:'9시까지 마셔요. 쉬는 동안 걷거나 배를 문지르면 효과가 좋아요.' },
+  { id:'pack',      at:'2026-12-02T21:00', title:'준비물 챙기기',
+    note:'검사 예약증(반드시 지참), 신분증, 분변통(만 50세 이상 · 당일 제출), 복용 중인 약 이름 메모.' },
+  { id:'alarm',     at:'2026-12-02T21:30', title:'새벽 5시 알람 맞추고 일찍 자기' },
+  { id:'bp',        at:'2026-12-03T05:00', title:'혈압약 (먹는 사람만)', warn:true,
+    note:'소량의 물과 함께 먹어요(대장내시경 안내문은 새벽 5시, 예약증 · 검진 안내문은 6시경). 혈압이 높으면 내시경을 못 해요. 혈압약 말고 다른 약(당뇨약 · 인슐린 · 고지혈증 약 등)은 오늘 모두 먹지 않아요.' },
+  { id:'prep2',     at:'2026-12-03T05:30', title:'오라팡 2차 — 14정', warn:true,
+    note:'물을 한 컵 이상 먼저 마신 뒤, 오라팡 14정을 30분 안에 물과 함께 천천히 나눠 먹어요.' },
+  { id:'water2',    at:'2026-12-03T06:00', title:'물 1.5L — 1시간 동안 천천히',
+    note:'7시까지 모두 끝내요. 이후로는 물도 마시지 않아요(검사 2시간 전까지 완료).' },
+  { id:'check',     at:'2026-12-03T07:00', title:'변 색깔 확인', poop:true,
+    note:'맑은 노란색(소변색)이면 준비된 상태예요. 장이 덜 비워졌으면 접수 때 알려요.' },
+  { id:'ready',     at:'2026-12-03T07:30', title:'출발 준비',
+    note:'원피스 · 액세서리는 착용하지 않아요. 예약증 · 신분증 · 분변통 · 약 이름 메모. 수면내시경 후엔 운전 금지라 차는 두고 가요.' },
+  { id:'arrive',    at:'2026-12-03T08:30', title:'접수 — 신관 지하 2층 건강증진센터', warn:true,
+    note:'예약증 · 분변통 제출. 공단검진 · 심장초음파 · 동맥경화검사를 먼저 받아요. 항혈전제를 끊지 못했으면 약 이름을 꼭 알려요.' },
+  { id:'endo',      at:'2026-12-03T10:00', title:'수면 대장내시경 — 신관 지하 1층 내시경센터', warn:true,
+    note:'수면내시경은 보호자 동행이 필요해요(두 사람 모두 수면이면 병원에 미리 확인).' },
+  { id:'after',     at:'2026-12-03T12:00', title:'검진 후 — 첫 식사는 죽, 오늘 운전 금지',
+    note:'일반 안내: 조직검사를 했으면 오늘은 술 · 맵고 짠 음식을 피해요. 수면 마취 후엔 오늘 하루 운전하지 않아요.' },
+].map(t => ({ ...t, at: new Date(t.at + ':00+09:00') }));
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+// S[`${person}:${taskId}`] = { v:true/false, ts } — 마지막에 누른 것이 이긴다
+const S = JSON.parse(localStorage.getItem('checkup-s') || '{}');
+const on = (p, id) => !!S[`${p}:${id}`]?.v;
+
+function apply(m) {
+  const cur = S[m.k];
+  if (!cur || m.ts > cur.ts) { S[m.k] = { v: m.v, ts: m.ts }; localStorage.setItem('checkup-s', JSON.stringify(S)); return true; }
+}
+
+function render() {
+  const now = new Date();
+  const next = TASKS.find(t => !(on('a', t.id) && on('b', t.id)) && t.at >= now - 30 * 60e3);
+  let html = '', last = '';
+  for (const t of TASKS) {
+    const day = t.at.toDateString();
+    if (day !== last) {
+      const diff = Math.round((new Date(EXAM.toDateString()) - new Date(day)) / 864e5);
+      const label = diff === 0 ? '검진 당일' : `D-${diff}`;
+      html += `${last ? '</ul></div>' : ''}<div class="day"><h3>${label}<small>${t.at.getMonth() + 1}월 ${t.at.getDate()}일 (${'일월화수목금토'[t.at.getDay()]})</small></h3><ul>`;
+      last = day;
+    }
+    const both = on('a', t.id) && on('b', t.id);
+    const poop = t.poop ? `<div class="poop">${[['#4a3b33','준비 전'],['#7a5235','준비 전'],['#b5702e','준비 전'],['#e0a040','직전'],['#e8d84a','완료']].map(([c, l]) => `<span style="background:${c}${l === '완료' ? ';color:#333;font-weight:700' : ''}">${l}</span>`).join('')}</div>` : '';
+    html += `<li class="card item${both ? ' done' : ''}${t === next ? ' next' : ''}"><div class="row">
+      <span class="time">${pad(t.at.getHours())}:${pad(t.at.getMinutes())}</span>
+      <div class="body"><span class="title">${t.title}</span>${t.warn ? '<span class="tag">중요</span>' : ''}
+      ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}
+      <div class="checks">${Object.entries(PEOPLE).map(([p, n]) =>
+        `<button class="${p}${on(p, t.id) ? ' on' : ''}" data-p="${p}" data-id="${t.id}">${on(p, t.id) ? '✓ ' : ''}${n}</button>`).join('')}</div>
+      </div></div></li>`;
+  }
+  $('#timeline').innerHTML = html + '</ul></div>';
+
+  for (const p of Object.keys(PEOPLE)) {
+    const done = TASKS.filter(t => on(p, t.id)).length;
+    $(`#cnt-${p}`).textContent = `${done} / ${TASKS.length}`;
+    $(`#bar-${p}`).style.width = (done / TASKS.length * 100) + '%';
+  }
+  const left = EXAM - now;
+  $('#now').textContent = left > 0
+    ? `접수까지 ${Math.floor(left / 36e5)}시간 ${Math.floor(left / 6e4) % 60}분` + (next ? ` · 다음: ${pad(next.at.getHours())}:${pad(next.at.getMinutes())} ${next.title}` : '')
+    : '접수 시간이 지났어요. 검진 잘 받고 오세요';
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]');
+  if (!b) return;
+  const m = { k: `${b.dataset.p}:${b.dataset.id}`, v: !on(b.dataset.p, b.dataset.id), ts: Date.now() };
+  apply(m); render();
+  fetch(TOPIC, { method: 'POST', body: JSON.stringify(m) })
+    .catch(() => { $('#sync').textContent = '⚠️ 전송 실패 — 인터넷 연결을 확인하고 다시 눌러 주세요.'; });
+});
+
+// ponytail: ntfy.sh 는 메시지를 12시간 보관 — 새 기기에서 처음 열면 12시간보다 오래된 체크는 안 보일 수 있음(각 기기에 본 기록은 남음)
+const es = new EventSource(TOPIC + '/sse?since=all');
+es.onopen = () => { $('#sync').textContent = '● 실시간 공유 중 — 상대가 누르면 바로 보여요'; };
+es.onerror = () => { $('#sync').textContent = '연결이 끊겨 다시 연결 중…'; };
+es.onmessage = e => {
+  try { const d = JSON.parse(e.data); if (d.event === 'message' && apply(JSON.parse(d.message))) render(); } catch {}
+};
+
+render();
+setInterval(render, 60e3);
+</script>
+</body>
+</html>
