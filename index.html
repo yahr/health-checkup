@@ -48,6 +48,9 @@
   .checks button { flex:1; min-height:44px; font:var(--t7); font-weight:600; border-radius:var(--r-md); border:1px solid var(--stroke-strong); background:var(--bg-surface); color:var(--fg-secondary); cursor:pointer; transition:background var(--dur-fast), color var(--dur-fast); }
   .checks button.on { background:var(--bg-brand); border-color:var(--bg-brand); color:var(--fg-on-brand); }
   .checks button:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
+  .links { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-3); }
+  .link-btn { flex:1 1 auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 var(--sp-3); font:var(--t7); font-weight:600; border-radius:var(--r-md); background:var(--bg-brand-soft); color:var(--fg-brand); border:1px solid var(--stroke-brand); text-decoration:none; }
+  .link-btn:focus-visible { outline:2px solid var(--stroke-focus); outline-offset:2px; }
   .poop { display:flex; gap:var(--sp-1); margin-top:var(--sp-2); }
   .poop span { flex:1; text-align:center; font:var(--t9); padding:var(--sp-1) 2px; border-radius:var(--r-sm); color:#fff; }
   .foot { font:var(--t8); color:var(--fg-muted); margin-top:var(--sp-8); }
@@ -95,7 +98,8 @@ const TASKS = [
   { id:'fast',      at:'2026-12-02T17:00', title:'오후 5시부터 금식', warn:true,
     note:'음식 · 껌 · 사탕 모두 안 돼요. 물(생수)은 아래 장 정결 안내대로 마셔요.' },
   { id:'form',      at:'2026-12-02T18:30', title:'모바일 문진표 작성',
-    note:'문자로 받은 링크나 안내문 QR로 건강검진 · 암검진 · 구강검진 문진표를 모두 작성해요.' },
+    note:'건강검진 · 암검진 · 구강검진 문진표를 모두 작성해요. 아래 버튼은 안내문 QR과 같은 주소예요.',
+    links:[['모바일 문진표 열기','https://www.eo-m.com/2019/HSP/HSP_Controller2.asp?part=nfc&mehId=SU1757&mtype=1']] },
   { id:'prep1',     at:'2026-12-02T19:30', title:'오라팡 1차 — 14정', warn:true,
     note:'물을 한 컵 이상 먼저 마신 뒤, 오라팡 14정을 30분 안에 물과 함께 천천히 나눠 먹어요.' },
   { id:'water1',    at:'2026-12-02T20:00', title:'물 1.5L — 1시간 동안 천천히',
@@ -113,6 +117,11 @@ const TASKS = [
     note:'맑은 노란색(소변색)이면 준비된 상태예요. 장이 덜 비워졌으면 접수 때 알려요.' },
   { id:'ready',     at:'2026-12-03T07:30', title:'출발 준비',
     note:'원피스 · 액세서리는 착용하지 않아요. 예약증 · 신분증 · 분변통 · 약 이름 메모. 수면내시경 후엔 운전 금지라 차는 두고 가요.' },
+  { id:'route',     at:'2026-12-03T07:45', title:'길 안내 — 한솔병원 신관',
+    note:'서울 송파구 백제고분로39길 14-20. 수면내시경 후엔 운전하지 않으니 택시 · 대중교통으로 가요.',
+    links:[['카카오맵','https://map.kakao.com/link/to/'+encodeURIComponent('한솔병원 신관')+',37.5059334,127.1057245'],
+           ['T맵','tmap://route?goalname='+encodeURIComponent('한솔병원 신관')+'&goalx=127.1057245&goaly=37.5059334'],
+           ['네이버 지도','nmap://navigation?dlat=37.5059334&dlng=127.1057245&dname='+encodeURIComponent('한솔병원 신관')+'&appname=io.github.yahr.health-checkup']] },
   { id:'arrive',    at:'2026-12-03T08:30', title:'접수 — 신관 지하 2층 건강증진센터', warn:true,
     note:'예약증 · 분변통 제출. 공단검진 · 심장초음파 · 동맥경화검사를 먼저 받아요. 항혈전제를 끊지 못했으면 약 이름을 꼭 알려요.' },
   { id:'endo',      at:'2026-12-03T10:00', title:'수면 대장내시경 — 신관 지하 1층 내시경센터', warn:true,
@@ -150,6 +159,7 @@ function render() {
       <span class="time">${pad(t.at.getHours())}:${pad(t.at.getMinutes())}</span>
       <div class="body"><span class="title">${t.title}</span>${t.warn ? '<span class="tag">중요</span>' : ''}
       ${t.note ? `<div class="note">${t.note}</div>` : ''}${poop}
+      ${t.links ? `<div class="links">${t.links.map(([l, h]) => `<a class="link-btn" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>` : ''}
       <div class="checks">${Object.entries(PEOPLE).map(([p, n]) =>
         `<button class="${p}${on(p, t.id) ? ' on' : ''}" data-p="${p}" data-id="${t.id}">${on(p, t.id) ? '✓ ' : ''}${n}</button>`).join('')}</div>
       </div></div></li>`;
